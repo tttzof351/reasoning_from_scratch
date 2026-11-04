@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="760" viewBox="0 0 1450 760" role="img" aria-labelledby="title desc">
+<title id="title">Предсказание следующего токена</title>
+<desc id="desc">Последовательность A A C B C C и её one-hot представление в порядке A B C. Пять распределений, предсказанных нейронной сетью, расположены под первыми пятью токенами. Диагональные стрелки связывают выход на каждой позиции с one-hot представлением следующего токена. Распределения условные и зависят от всего предшествующего префикса.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#506D83"/></marker><marker id="input-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C94242"/></marker></defs>
+<style>text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #203747; }</style>
+<rect width="1450" height="760" fill="white"/>
+
+<text x="48" y="58" font-size="36" text-anchor="start" font-weight="700" style="fill:#203747">Предсказание следующего токена</text>
+<text x="48" y="151" font-size="26" text-anchor="start" font-weight="700" style="fill:#203747">Токены</text>
+<text x="48" y="269" font-size="26" text-anchor="start" font-weight="700" style="fill:#203747">One-hot</text>
+<text x="48" y="303" font-size="20" text-anchor="start" font-weight="400" style="fill:#687B88">порядок: A, B, C</text>
+<text x="48" y="559" font-size="26" text-anchor="start" font-weight="700" style="fill:#203747">Выход сети</text>
+<text x="48" y="593" font-size="20" text-anchor="start" font-weight="400" style="fill:#687B88">P(A), P(B), P(C)</text>
+<text x="350" y="153" font-size="42" text-anchor="middle" font-weight="700" style="fill:#203747">A</text>
+<rect x="303" y="200" width="94" height="144" rx="12" fill="#E7F2E9"/>
+<text x="350" y="234" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">1</text>
+<text x="350" y="281" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="350" y="328" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<path d="M315 248 H385" stroke="white" stroke-width="2"/>
+<path d="M315 296 H385" stroke="white" stroke-width="2"/>
+<text x="540" y="153" font-size="42" text-anchor="middle" font-weight="700" style="fill:#203747">A</text>
+<rect x="493" y="200" width="94" height="144" rx="12" fill="#E7F2E9"/>
+<text x="540" y="234" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">1</text>
+<text x="540" y="281" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="540" y="328" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<path d="M505 248 H575" stroke="white" stroke-width="2"/>
+<path d="M505 296 H575" stroke="white" stroke-width="2"/>
+<text x="730" y="153" font-size="42" text-anchor="middle" font-weight="700" style="fill:#203747">C</text>
+<rect x="683" y="200" width="94" height="144" rx="12" fill="#E7F2E9"/>
+<text x="730" y="234" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="730" y="281" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="730" y="328" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">1</text>
+<path d="M695 248 H765" stroke="white" stroke-width="2"/>
+<path d="M695 296 H765" stroke="white" stroke-width="2"/>
+<text x="920" y="153" font-size="42" text-anchor="middle" font-weight="700" style="fill:#203747">B</text>
+<rect x="873" y="200" width="94" height="144" rx="12" fill="#E7F2E9"/>
+<text x="920" y="234" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="920" y="281" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">1</text>
+<text x="920" y="328" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<path d="M885 248 H955" stroke="white" stroke-width="2"/>
+<path d="M885 296 H955" stroke="white" stroke-width="2"/>
+<text x="1110" y="153" font-size="42" text-anchor="middle" font-weight="700" style="fill:#203747">C</text>
+<rect x="1063" y="200" width="94" height="144" rx="12" fill="#E7F2E9"/>
+<text x="1110" y="234" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="1110" y="281" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="1110" y="328" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">1</text>
+<path d="M1075 248 H1145" stroke="white" stroke-width="2"/>
+<path d="M1075 296 H1145" stroke="white" stroke-width="2"/>
+<text x="1300" y="153" font-size="42" text-anchor="middle" font-weight="700" style="fill:#203747">C</text>
+<rect x="1253" y="200" width="94" height="144" rx="12" fill="#E7F2E9"/>
+<text x="1300" y="234" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="1300" y="281" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0</text>
+<text x="1300" y="328" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">1</text>
+<path d="M1265 248 H1335" stroke="white" stroke-width="2"/>
+<path d="M1265 296 H1335" stroke="white" stroke-width="2"/>
+<rect x="303" y="500" width="94" height="144" rx="12" fill="#E7F0F8"/>
+<text x="350" y="534" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">0.30</text>
+<text x="350" y="581" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.50</text>
+<text x="350" y="628" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.20</text>
+<path d="M315 548 H385" stroke="white" stroke-width="2"/>
+<path d="M315 596 H385" stroke="white" stroke-width="2"/>
+<path d="M375 486 L515 359" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="493" y="500" width="94" height="144" rx="12" fill="#E7F0F8"/>
+<text x="540" y="534" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.10</text>
+<text x="540" y="581" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.10</text>
+<text x="540" y="628" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">0.80</text>
+<path d="M505 548 H575" stroke="white" stroke-width="2"/>
+<path d="M505 596 H575" stroke="white" stroke-width="2"/>
+<path d="M565 486 L705 359" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="683" y="500" width="94" height="144" rx="12" fill="#E7F0F8"/>
+<text x="730" y="534" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.20</text>
+<text x="730" y="581" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">0.60</text>
+<text x="730" y="628" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.20</text>
+<path d="M695 548 H765" stroke="white" stroke-width="2"/>
+<path d="M695 596 H765" stroke="white" stroke-width="2"/>
+<path d="M755 486 L895 359" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="873" y="500" width="94" height="144" rx="12" fill="#E7F0F8"/>
+<text x="920" y="534" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.10</text>
+<text x="920" y="581" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.20</text>
+<text x="920" y="628" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">0.70</text>
+<path d="M885 548 H955" stroke="white" stroke-width="2"/>
+<path d="M885 596 H955" stroke="white" stroke-width="2"/>
+<path d="M945 486 L1085 359" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1063" y="500" width="94" height="144" rx="12" fill="#E7F0F8"/>
+<text x="1110" y="534" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.05</text>
+<text x="1110" y="581" font-size="27" text-anchor="middle" font-weight="400" style="fill:#203747">0.15</text>
+<text x="1110" y="628" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">0.80</text>
+<path d="M1075 548 H1145" stroke="white" stroke-width="2"/>
+<path d="M1075 596 H1145" stroke="white" stroke-width="2"/>
+<path d="M1135 486 L1275 359" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="48" y="704" font-size="24" text-anchor="start" font-weight="400" style="fill:#203747">Каждый выход сравнивается с one-hot следующего токена.</text>
+<text x="48" y="737" font-size="20" text-anchor="start" font-weight="400" style="fill:#687B88">Вероятности условные; сеть учитывает весь префикс до текущей позиции.</text>
+
+<!-- The first five tokens are the model input; the sixth is the final target. -->
+<rect x="287" y="110" width="885" height="67" rx="12" fill="none" stroke="#C94242" stroke-width="3"/>
+<text x="730" y="97" text-anchor="middle" font-size="21" font-weight="600" style="fill:#C94242">Вход: A A C B C</text>
+<path d="M287 145 H260 V367 H150 V390" fill="none" stroke="#C94242" stroke-width="2.5" marker-end="url(#input-arrow)"/>
+<rect x="45" y="393" width="210" height="62" rx="12" fill="#FFF3F2" stroke="#C94242" stroke-width="2"/>
+<text x="150" y="432" text-anchor="middle" font-size="25" font-weight="600" style="fill:#203747">Нейросеть</text>
+<path d="M150 455 V475 H280 V570 H298" fill="none" stroke="#506D83" stroke-width="2" marker-end="url(#arrow)"/>
+</svg>

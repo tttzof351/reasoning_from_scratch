@@ -1,0 +1,16 @@
+[project]
+name = "reasoning-from-scratch"
+version = "0.1.0"
+description = "Experiments based on Sebastian Raschka's reasoning-from-scratch."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+    "sympy>=1.14",
+    "tokenizers>=0.23.3",
+    "torch>=2.10,<3",
+]
+
+[tool.uv]
+package = false

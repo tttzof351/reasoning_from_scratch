@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="830" viewBox="0 0 1600 830" role="img" aria-labelledby="title desc">
+<title id="title">Advantages: сравниваем решения внутри группы</title>
+<desc id="desc">Для одной задачи генерируются три решения с наградами 1, 0, 1. После вычитания среднего и деления на sample std с добавкой 0.0001 advantages примерно 0.5773, -1.1545, 0.5773. Все ответы участвуют в обучении с cross-entropy, взвешенной advantage. Одинаковые награды дают нулевые advantages.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#506D83"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#377751"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#B14848"/></marker>
+</defs><style>text { font-family: 'DejaVu Sans', Arial, sans-serif; fill:#203747; }</style>
+<rect width="1600" height="830" fill="white"/>
+
+<text x="48" y="58" font-size="38" text-anchor="start" font-weight="700" style="fill:#203747">Advantages: сравниваем решения внутри группы</text>
+<text x="48" y="100" font-size="24" text-anchor="start" font-weight="400" style="fill:#687B88">Те же траектории. Теперь FAIL тоже участвует в обучении.</text>
+<text x="48" y="164" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">1  Генерация</text>
+<rect x="48" y="190" width="270" height="90" rx="13" fill="#E7F0F8" stroke="none" stroke-width="1.5"/>
+<text x="183" y="224" font-size="21" text-anchor="middle" font-weight="400" style="fill:#203747">Одна задача</text>
+<text x="183" y="260" font-size="29" text-anchor="middle" font-weight="700" style="fill:#203747">3x + 2 = 11</text>
+<path d="M183 283 V361" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="78" y="366" width="210" height="90" rx="13" fill="#E7F0F8" stroke="none" stroke-width="1.5"/>
+<text x="183" y="421" font-size="28" text-anchor="middle" font-weight="700" style="fill:#203747">Модель</text>
+<text x="410" y="224" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">Рассуждение + ответ</text>
+<path d="M290 411 H353" fill="none" stroke="#506D83" stroke-width="2.5"/>
+<path d="M353 310 V590" fill="none" stroke="#506D83" stroke-width="2.5"/>
+<path d="M353 310 H402" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M353 450 H402" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M353 590 H402" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="408" y="267" width="383" height="88" rx="13" fill="#F5F7F9" stroke="#DCE4EA" stroke-width="1.5"/>
+<text x="426" y="302" font-size="23" text-anchor="start" font-weight="400" style="fill:#203747">Вычтем 2: 3x = 9.</text>
+<text x="426" y="337" font-size="23" text-anchor="start" font-weight="400" style="fill:#203747">Разделим на 3: x = 3.</text>
+<rect x="408" y="407" width="383" height="88" rx="13" fill="#F5F7F9" stroke="#DCE4EA" stroke-width="1.5"/>
+<text x="426" y="442" font-size="23" text-anchor="start" font-weight="400" style="fill:#203747">Перенесём 2: 3x = 13.</text>
+<text x="426" y="477" font-size="23" text-anchor="start" font-weight="400" style="fill:#203747">Значит, x = 13/3.</text>
+<rect x="408" y="547" width="383" height="88" rx="13" fill="#F5F7F9" stroke="#DCE4EA" stroke-width="1.5"/>
+<text x="426" y="582" font-size="23" text-anchor="start" font-weight="400" style="fill:#203747">x = (11 − 2) / 3.</text>
+<text x="426" y="617" font-size="23" text-anchor="start" font-weight="400" style="fill:#203747">Ответ: x = 3.</text>
+<text x="840" y="164" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">2  Сравнение внутри группы</text>
+<rect x="826" y="188" width="403" height="463" rx="13" fill="#F8FAFC" stroke="#DCE4EA" stroke-width="1.5"/>
+<text x="1027" y="223" font-size="22" text-anchor="middle" font-weight="400" style="fill:#687B88">Общие среднее и std</text>
+<text x="889" y="258" font-size="21" text-anchor="middle" font-weight="700" style="fill:#203747">Reward</text>
+<text x="1120" y="258" font-size="21" text-anchor="middle" font-weight="700" style="fill:#203747">Advantage</text>
+<path d="M794 310 H844" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="850" y="278" width="78" height="64" rx="13" fill="#E7F2E9" stroke="none" stroke-width="1.5"/>
+<text x="889" y="320" font-size="30" text-anchor="middle" font-weight="700" style="fill:#286342">1</text>
+<path d="M931 310 H1032" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1038" y="278" width="166" height="64" rx="13" fill="#E7F2E9" stroke="none" stroke-width="1.5"/>
+<text x="1121" y="320" font-size="29" text-anchor="middle" font-weight="700" style="fill:#286342">+0.5773</text>
+<path d="M794 450 H844" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="850" y="418" width="78" height="64" rx="13" fill="#FBEAEA" stroke="none" stroke-width="1.5"/>
+<text x="889" y="460" font-size="30" text-anchor="middle" font-weight="700" style="fill:#B14848">0</text>
+<path d="M931 450 H1032" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1038" y="418" width="166" height="64" rx="13" fill="#FBEAEA" stroke="none" stroke-width="1.5"/>
+<text x="1121" y="460" font-size="29" text-anchor="middle" font-weight="700" style="fill:#B14848">−1.1545</text>
+<path d="M794 590 H844" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="850" y="558" width="78" height="64" rx="13" fill="#E7F2E9" stroke="none" stroke-width="1.5"/>
+<text x="889" y="600" font-size="30" text-anchor="middle" font-weight="700" style="fill:#286342">1</text>
+<path d="M931 590 H1032" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="1038" y="558" width="166" height="64" rx="13" fill="#E7F2E9" stroke="none" stroke-width="1.5"/>
+<text x="1121" y="600" font-size="29" text-anchor="middle" font-weight="700" style="fill:#286342">+0.5773</text>
+<path d="M1207 310 H1255 V387 H1290" fill="none" stroke="#377751" stroke-width="2.5" marker-end="url(#green)"/>
+<path d="M1207 450 H1290" fill="none" stroke="#B14848" stroke-width="2.5" marker-end="url(#red)"/>
+<path d="M1207 590 H1255 V513 H1290" fill="none" stroke="#377751" stroke-width="2.5" marker-end="url(#green)"/>
+<text x="1300" y="310" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">3  Обновление</text>
+<rect x="1297" y="349" width="256" height="205" rx="13" fill="#FFF1DC" stroke="#E4CFAB" stroke-width="1.5"/>
+<text x="1425" y="395" font-size="27" text-anchor="middle" font-weight="700" style="fill:#203747">Все 3 ответа</text>
+<text x="1425" y="442" font-size="24" text-anchor="middle" font-weight="400" style="fill:#203747">Cross-entropy</text>
+<text x="1425" y="477" font-size="24" text-anchor="middle" font-weight="400" style="fill:#203747">× advantage</text>
+<text x="1425" y="526" font-size="20" text-anchor="middle" font-weight="400" style="fill:#203747">Один optimizer step</text>
+<text x="48" y="704" font-size="23" text-anchor="start" font-weight="400" style="fill:#203747">Положительный advantage поощряет ответ; отрицательный — даёт вклад против его повторения.</text>
+<rect x="48" y="733" width="1505" height="64" rx="13" fill="#F5F7F9" stroke="none" stroke-width="1.5"/>
+<text x="76" y="773" font-size="26" text-anchor="start" font-weight="600" style="fill:#203747">Все PASS или все FAIL → advantages = 0 → нет policy-gradient сигнала группы.</text>
+</svg>

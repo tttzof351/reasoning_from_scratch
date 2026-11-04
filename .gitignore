@@ -1,0 +1,6 @@
+drafts/
+assets/
+reports/
+.venv/
+__pycache__/
+*.py[cod]

@@ -1,0 +1,279 @@
+{
+  "status": "completed",
+  "started_at": "2026-10-25T22:05:33.998813+04:00",
+  "config": {
+    "steps": 100,
+    "inner_epochs": 2,
+    "clip_eps": 0.2,
+    "format_reward_weight": 1.0,
+    "conditional_format_reward": true,
+    "thinking_prompt": true,
+    "plot_every": 10,
+    "num_rollouts": 8,
+    "max_new_tokens": 512,
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "skip_zero_advantage_updates": true,
+    "seed": 42,
+    "shuffle": false,
+    "eval_every": 5,
+    "eval_before": true,
+    "eval_after": true,
+    "eval_max_new_tokens": 2048,
+    "checkpoint_every": 5
+  },
+  "metadata": {
+    "weights": "assets/qwen3-0.6B-base.pth",
+    "tokenizer": "/home/euclid/Projects/reasoning_from_scratch/assets/tokenizer-base.json",
+    "chat_template": false,
+    "device": null,
+    "train_data": "/home/euclid/Projects/reasoning_from_scratch/assets/math_train.json",
+    "eval_data": "/home/euclid/Projects/reasoning_from_scratch/assets/math500_test.json",
+    "empty_answers": "skip",
+    "eval_limit": null,
+    "output_dir": "reports/reference_advance",
+    "steps": 100,
+    "plot_every": 10,
+    "num_rollouts": 8,
+    "max_new_tokens": 512,
+    "seed": 42,
+    "inner_epochs": 2,
+    "eval_every": 5,
+    "eval_max_new_tokens": 2048,
+    "checkpoint_every": 5,
+    "temperature": 0.8,
+    "top_p": 0.9,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.01,
+    "max_grad_norm": 1.0,
+    "clip_eps": 0.2,
+    "format_reward_weight": 1.0,
+    "skip_zero_advantage_updates": true,
+    "shuffle": false,
+    "eval_before": true,
+    "conditional_format_reward": true,
+    "eval_after": true,
+    "thinking_prompt": true,
+    "skipped_empty_answer_ids": [
+      888,
+      1011,
+      5341,
+      5343
+    ]
+  },
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "device": "cuda:0",
+    "dtype": "torch.bfloat16"
+  },
+  "train_examples": 11996,
+  "eval_examples": 500,
+  "planned_steps": 100,
+  "algorithm": "clipped_sequence_grpo_with_format_reward_no_kl",
+  "data_order": "sequential_cyclic",
+  "plot": "training.png",
+  "prompt_template": "You are a helpful math assistant.\nWhen solving the problem, first write your reasoning inside <think> and </think> tags.\nThen write the final result on a new line in the exact format:\n\\boxed{ANSWER}\n\nQuestion:\n{problem}\n\nAnswer:",
+  "format_reward_parser": "decoded_single_nonempty_block_v2",
+  "reward_parser": "boxed_only",
+  "eos_token_id": 151643,
+  "checkpoint_format": "model.state_dict only; no optimizer resume",
+  "updates": 140,
+  "skipped_updates": 60,
+  "completed_steps": 100,
+  "cumulative_train_tokens": 366951,
+  "cumulative_generated_tokens": 525426,
+  "train_token_definition": "response targets including EOS, excluding prompt/eval; skipped updates excluded; zero advantages counted if processed",
+  "evaluations": [
+    {
+      "step": 0,
+      "accuracy": 0.218,
+      "num_examples": 500,
+      "cumulative_train_tokens": 0,
+      "cumulative_generated_tokens": 0,
+      "elapsed_seconds": 1498.344115695043
+    },
+    {
+      "step": 5,
+      "accuracy": 0.314,
+      "num_examples": 500,
+      "cumulative_train_tokens": 9225,
+      "cumulative_generated_tokens": 20340,
+      "elapsed_seconds": 2350.80385343096
+    },
+    {
+      "step": 10,
+      "accuracy": 0.35,
+      "num_examples": 500,
+      "cumulative_train_tokens": 16872,
+      "cumulative_generated_tokens": 47351,
+      "elapsed_seconds": 2369.3448902040254
+    },
+    {
+      "step": 15,
+      "accuracy": 0.33,
+      "num_examples": 500,
+      "cumulative_train_tokens": 25948,
+      "cumulative_generated_tokens": 65986,
+      "elapsed_seconds": 2472.14516463998
+    },
+    {
+      "step": 20,
+      "accuracy": 0.348,
+      "num_examples": 500,
+      "cumulative_train_tokens": 42513,
+      "cumulative_generated_tokens": 91812,
+      "elapsed_seconds": 2477.2113001230173
+    },
+    {
+      "step": 25,
+      "accuracy": 0.36,
+      "num_examples": 500,
+      "cumulative_train_tokens": 69390,
+      "cumulative_generated_tokens": 121800,
+      "elapsed_seconds": 2550.0219019040233
+    },
+    {
+      "step": 30,
+      "accuracy": 0.358,
+      "num_examples": 500,
+      "cumulative_train_tokens": 86230,
+      "cumulative_generated_tokens": 148002,
+      "elapsed_seconds": 2786.6186500160256
+    },
+    {
+      "step": 35,
+      "accuracy": 0.38,
+      "num_examples": 500,
+      "cumulative_train_tokens": 105862,
+      "cumulative_generated_tokens": 169539,
+      "elapsed_seconds": 2698.8809071659925
+    },
+    {
+      "step": 40,
+      "accuracy": 0.358,
+      "num_examples": 500,
+      "cumulative_train_tokens": 116411,
+      "cumulative_generated_tokens": 194646,
+      "elapsed_seconds": 2736.4124388100463
+    },
+    {
+      "step": 45,
+      "accuracy": 0.374,
+      "num_examples": 500,
+      "cumulative_train_tokens": 139135,
+      "cumulative_generated_tokens": 221164,
+      "elapsed_seconds": 2751.700222518004
+    },
+    {
+      "step": 50,
+      "accuracy": 0.374,
+      "num_examples": 500,
+      "cumulative_train_tokens": 155184,
+      "cumulative_generated_tokens": 248903,
+      "elapsed_seconds": 2746.855153732002
+    },
+    {
+      "step": 55,
+      "accuracy": 0.362,
+      "num_examples": 500,
+      "cumulative_train_tokens": 179772,
+      "cumulative_generated_tokens": 275993,
+      "elapsed_seconds": 2691.0587124869926
+    },
+    {
+      "step": 60,
+      "accuracy": 0.358,
+      "num_examples": 500,
+      "cumulative_train_tokens": 196447,
+      "cumulative_generated_tokens": 303872,
+      "elapsed_seconds": 2711.545995651977
+    },
+    {
+      "step": 65,
+      "accuracy": 0.358,
+      "num_examples": 500,
+      "cumulative_train_tokens": 215793,
+      "cumulative_generated_tokens": 330981,
+      "elapsed_seconds": 2562.8263301479747
+    },
+    {
+      "step": 70,
+      "accuracy": 0.378,
+      "num_examples": 500,
+      "cumulative_train_tokens": 224918,
+      "cumulative_generated_tokens": 359903,
+      "elapsed_seconds": 2730.7605689649936
+    },
+    {
+      "step": 75,
+      "accuracy": 0.374,
+      "num_examples": 500,
+      "cumulative_train_tokens": 251068,
+      "cumulative_generated_tokens": 389373,
+      "elapsed_seconds": 2873.7992876389762
+    },
+    {
+      "step": 80,
+      "accuracy": 0.418,
+      "num_examples": 500,
+      "cumulative_train_tokens": 277745,
+      "cumulative_generated_tokens": 420952,
+      "elapsed_seconds": 2537.269102284976
+    },
+    {
+      "step": 85,
+      "accuracy": 0.404,
+      "num_examples": 500,
+      "cumulative_train_tokens": 301026,
+      "cumulative_generated_tokens": 446764,
+      "elapsed_seconds": 2574.5942473339965
+    },
+    {
+      "step": 90,
+      "accuracy": 0.394,
+      "num_examples": 500,
+      "cumulative_train_tokens": 324408,
+      "cumulative_generated_tokens": 475869,
+      "elapsed_seconds": 2673.5795938639785
+    },
+    {
+      "step": 95,
+      "accuracy": 0.392,
+      "num_examples": 500,
+      "cumulative_train_tokens": 343045,
+      "cumulative_generated_tokens": 501520,
+      "elapsed_seconds": 2494.0791659000097
+    },
+    {
+      "step": 100,
+      "accuracy": 0.43,
+      "num_examples": 500,
+      "cumulative_train_tokens": 366951,
+      "cumulative_generated_tokens": 525426,
+      "elapsed_seconds": 2531.137818397023
+    }
+  ],
+  "checkpoints": [
+    "model_best.pth",
+    "model_last.pth"
+  ],
+  "checkpoint_details": {
+    "best": {
+      "path": "model_best.pth",
+      "step": 100,
+      "accuracy": 0.43
+    },
+    "last": {
+      "path": "model_last.pth",
+      "step": 100,
+      "accuracy": null
+    }
+  },
+  "best_step": 100,
+  "best_accuracy": 0.43,
+  "finished_at": "2026-10-26T14:17:16.557559+04:00",
+  "elapsed_seconds": 58302.55857954
+}

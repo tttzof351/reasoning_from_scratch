@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="760" viewBox="0 0 1500 760" role="img" aria-labelledby="title desc">
+  <title id="title">Policy gradient: где проходит градиент</title>
+  <desc id="desc">Модель генерирует ответы без градиента. Проверка возвращает фиксированные rewards или advantages. Сохранённые ответы проходят повторный forward той же модели с градиентом: cross-entropy каждого ответа умножается на его вес, среднее даёт скалярный loss. Backward вычисляет градиент по параметрам, optimizer обновляет модель.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#506D83"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#377751"/></marker>
+  </defs>
+  <style>
+    text { font-family: 'DejaVu Sans', Arial, sans-serif; fill: #203747; }
+    .title { font-size: 37px; font-weight: 700; }
+    .heading { font-size: 25px; font-weight: 700; }
+    .body { font-size: 23px; }
+    .note { font-size: 21px; fill: #687B88; }
+    .arrow { fill: none; stroke: #506D83; stroke-width: 2.5; marker-end: url(#arrow); }
+    .grad { fill: none; stroke: #377751; stroke-width: 3; marker-end: url(#green); }
+  </style>
+  <rect width="1500" height="760" fill="white"/>
+  <text x="48" y="58" class="title">Policy gradient: где проходит градиент</text>
+  <text x="48" y="100" class="body">Цель — увеличить вероятность получить правильный ответ.</text>
+
+  <rect x="30" y="138" width="1440" height="204" rx="18" fill="#F5F7F9"/>
+  <text x="50" y="176" class="heading">1  Собираем данные · без градиента</text>
+  <rect x="50" y="203" width="290" height="110" rx="13" fill="#E7F0F8"/>
+  <text x="195" y="246" class="heading" text-anchor="middle">Задача → модель</text>
+  <text x="195" y="283" class="body" text-anchor="middle">Sampling G ответов</text>
+  <path d="M345 258 H427" class="arrow"/>
+  <rect x="435" y="203" width="345" height="110" rx="13" fill="white" stroke="#DCE4EA"/>
+  <text x="607" y="246" class="heading" text-anchor="middle">Сохранённые ответы</text>
+  <text x="607" y="283" class="body" text-anchor="middle">G последовательностей</text>
+  <path d="M785 258 H1042" class="arrow"/>
+  <text x="915" y="239" class="note" text-anchor="middle">Проверка</text>
+  <rect x="1050" y="203" width="400" height="110" rx="13" fill="#E7F2E9"/>
+  <text x="1250" y="246" class="heading" text-anchor="middle">Reward → вес ответа</text>
+  <text x="1250" y="283" class="body" text-anchor="middle">G скаляров · фиксированы</text>
+
+  <text x="50" y="405" class="heading">2  Вычисляем loss · с градиентом</text>
+  <path d="M607 316 V425 H215 V435" class="arrow"/>
+  <rect x="50" y="445" width="330" height="127" rx="13" fill="#E7F0F8"/>
+  <text x="215" y="485" class="heading" text-anchor="middle">Повторный forward</text>
+  <text x="215" y="522" class="body" text-anchor="middle">Та же модель и ответы</text>
+  <text x="215" y="553" class="note" text-anchor="middle">Teacher forcing</text>
+  <path d="M385 508 H487" class="arrow"/>
+  <rect x="495" y="445" width="295" height="127" rx="13" fill="#E7F0F8"/>
+  <text x="642" y="485" class="heading" text-anchor="middle">Cross-entropy</text>
+  <text x="642" y="522" class="body" text-anchor="middle">Сумма по токенам</text>
+  <text x="642" y="553" class="note" text-anchor="middle">G скаляров · есть grad</text>
+  <path d="M795 508 H1042" class="arrow"/>
+  <path d="M1250 316 V435" class="arrow"/>
+  <text x="1268" y="380" class="note">stopgrad</text>
+  <rect x="1050" y="445" width="400" height="127" rx="13" fill="#FFF1DC" stroke="#E4CFAB"/>
+  <text x="1250" y="485" class="heading" text-anchor="middle">CE × вес → среднее</text>
+  <text x="1250" y="522" class="body" text-anchor="middle">Один скалярный loss</text>
+  <text x="1250" y="553" class="note" text-anchor="middle">Вес: reward или advantage</text>
+
+  <path d="M1250 578 V646 H215 V578" class="grad"/>
+  <rect x="386" y="624" width="701" height="44" rx="10" fill="white"/>
+  <text x="736" y="653" font-size="23" font-weight="700" text-anchor="middle" style="fill:#377751">Backward → градиент [N] → обновление N весов</text>
+  <text x="750" y="723" class="body" text-anchor="middle">Не дифференцируем PASS/FAIL. Дифференцируем logprob сохранённого ответа.</text>
+</svg>

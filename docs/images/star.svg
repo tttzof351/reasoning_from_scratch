@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="780" viewBox="0 0 1500 780" role="img" aria-labelledby="title desc">
+<title id="title">Взвешиваем cross-entropy бинарным reward</title>
+<desc id="desc">Модель генерирует три решения задачи 3x+2=11. Проверка итогового ответа даёт награды 1, 0, 1. Cross-entropy каждого ответа умножается на его reward, затем берётся среднее по трём ответам. FAIL даёт нулевой вклад. Полученная модель используется для следующей генерации. Учебная схема по мотивам STaR без rationalization.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#506D83"/></marker>
+<marker id="pass-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#377751"/></marker>
+</defs><style>text { font-family: 'DejaVu Sans', Arial, sans-serif; fill:#203747; }</style>
+<rect width="1500" height="780" fill="white"/>
+
+<text x="48" y="58" font-size="38" text-anchor="start" font-weight="700" style="fill:#203747">Взвешиваем cross-entropy бинарным reward</text>
+<text x="48" y="98" font-size="23" text-anchor="start" font-weight="400" style="fill:#687B88">По мотивам STaR: бинарный reward как вес обучающего текста</text>
+<text x="60" y="151" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">1  Генерация</text>
+<rect x="60" y="175" width="275" height="90" rx="13" fill="#E7F0F8" stroke="none" stroke-width="2"/>
+<text x="197" y="210" font-size="21" text-anchor="middle" font-weight="400" style="fill:#203747">Задача</text>
+<text x="197" y="246" font-size="30" text-anchor="middle" font-weight="700" style="fill:#203747">3x + 2 = 11</text>
+<path d="M197 267 V320" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="90" y="325" width="215" height="90" rx="13" fill="#E7F0F8" stroke="none" stroke-width="2"/>
+<text x="197" y="378" font-size="29" text-anchor="middle" font-weight="700" style="fill:#203747">Модель</text>
+<text x="460" y="151" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">Рассуждение + ответ</text>
+<path d="M305 370 H385" fill="none" stroke="#506D83" stroke-width="2.5"/>
+<path d="M385 237 V577" fill="none" stroke="#506D83" stroke-width="2.5"/>
+<path d="M385 237 H450" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M385 407 H450" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M385 577 H450" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="455" y="190" width="450" height="104" rx="13" fill="#F5F7F9" stroke="#DCE4EA" stroke-width="2"/>
+<text x="478" y="232" font-size="25" text-anchor="start" font-weight="400" style="fill:#203747">Вычтем 2: 3x = 9.</text>
+<text x="478" y="270" font-size="25" text-anchor="start" font-weight="400" style="fill:#203747">Разделим на 3: x = 3.</text>
+<rect x="455" y="360" width="450" height="104" rx="13" fill="#F5F7F9" stroke="#DCE4EA" stroke-width="2"/>
+<text x="478" y="402" font-size="25" text-anchor="start" font-weight="400" style="fill:#203747">Перенесём 2: 3x = 13.</text>
+<text x="478" y="440" font-size="25" text-anchor="start" font-weight="400" style="fill:#203747">Значит, x = 13/3.</text>
+<rect x="455" y="530" width="450" height="104" rx="13" fill="#F5F7F9" stroke="#DCE4EA" stroke-width="2"/>
+<text x="478" y="572" font-size="25" text-anchor="start" font-weight="400" style="fill:#203747">x = (11 − 2) / 3.</text>
+<text x="478" y="610" font-size="25" text-anchor="start" font-weight="400" style="fill:#203747">Ответ: x = 3.</text>
+<text x="957" y="151" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">2  Проверка</text>
+<text x="957" y="179" font-size="20" text-anchor="start" font-weight="400" style="fill:#687B88">Эталон: x = 3</text>
+<path d="M907 237 H950" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="956" y="197" width="155" height="80" rx="13" fill="#E7F2E9" stroke="none" stroke-width="2"/>
+<text x="1033" y="232" font-size="25" text-anchor="middle" font-weight="700" style="fill:#286342">PASS</text>
+<text x="1033" y="262" font-size="21" text-anchor="middle" font-weight="400" style="fill:#203747">reward = 1</text>
+<path d="M907 407 H950" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="956" y="367" width="155" height="80" rx="13" fill="#FBEAEA" stroke="none" stroke-width="2"/>
+<text x="1033" y="402" font-size="25" text-anchor="middle" font-weight="700" style="fill:#B14848">FAIL</text>
+<text x="1033" y="432" font-size="21" text-anchor="middle" font-weight="400" style="fill:#203747">reward = 0</text>
+<path d="M907 577 H950" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="956" y="537" width="155" height="80" rx="13" fill="#E7F2E9" stroke="none" stroke-width="2"/>
+<text x="1033" y="572" font-size="25" text-anchor="middle" font-weight="700" style="fill:#286342">PASS</text>
+<text x="1033" y="602" font-size="21" text-anchor="middle" font-weight="400" style="fill:#203747">reward = 1</text>
+<text x="1033" y="471" font-size="20" text-anchor="middle" font-weight="400" style="fill:#B14848">нулевой вклад</text>
+<text x="1210" y="282" font-size="25" text-anchor="start" font-weight="700" style="fill:#203747">3  Обучение</text>
+<rect x="1210" y="309" width="240" height="152" rx="13" fill="#E7F2E9" stroke="#B5D5BF" stroke-width="2"/>
+<text x="1330" y="352" font-size="28" text-anchor="middle" font-weight="700" style="fill:#286342">CE × reward</text>
+<text x="1330" y="393" font-size="24" text-anchor="middle" font-weight="400" style="fill:#203747">Среднее</text>
+<text x="1330" y="431" font-size="22" text-anchor="middle" font-weight="400" style="fill:#203747">по всем G ответам</text>
+<path d="M1113 407 H1203" fill="none" stroke="#506D83" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<path d="M1113 237 H1160 V350 H1203" fill="none" stroke="#377751" stroke-width="2.5" marker-end="url(#pass-arrow)"/>
+<path d="M1113 577 H1160 V419 H1203" fill="none" stroke="#377751" stroke-width="2.5" marker-end="url(#pass-arrow)"/>
+<path d="M1330 464 V671 H197 V422" fill="none" stroke="#506D83" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="510" y="651" width="555" height="40" rx="13" fill="white" stroke="none" stroke-width="2"/>
+<text x="787" y="679" font-size="23" text-anchor="middle" font-weight="400" style="fill:#203747">Полученная модель → новая генерация</text>
+<text x="48" y="746" font-size="23" text-anchor="start" font-weight="400" style="fill:#687B88">Проверяем итоговый ответ. Его reward взвешивает CE всего текста решения.</text>
+</svg>
