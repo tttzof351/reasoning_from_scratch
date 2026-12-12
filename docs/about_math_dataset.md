@@ -144,6 +144,18 @@ GPT-2 дополнительно предобучали на AMPS, затем в
 
 Для GPT-3 13B указано значение из таблицы 2; в тексте §4.2 есть расхождение — 5,2%. Эти результаты дают исторический контекст, но напрямую сравнивать их с MATH-500 ниже нельзя: отличаются тестовая выборка и протокол оценки.
 
+#### Почему в 2021 году авторы MATH не ждали быстрого прогресса от увеличения моделей
+
+При увеличении числа параметров GPT-2 в 15 раз точность на MATH выросла с 5,4% до 6,9%. В [разделе 2 статьи (с. 4)](https://arxiv.org/pdf/2103.03874v2#page=4) Hendrycks и соавторы объяснили, чего они ожидали при сохранении этой тенденции.
+
+> In contrast to these benchmarks, we find that our MATH benchmark is unusually challenging for current models and, if trends continue, simply using bigger versions of today’s Transformers will not solve our task in the foreseeable future.
+
+Во [введении (с. 3)](https://arxiv.org/pdf/2103.03874v2#page=3) авторы оценили, сколько параметров потребовалось бы модели для достижения **40% точности на MATH**, если бы точность продолжала расти линейно с логарифмом числа параметров.
+
+> While enormous Transformers pretrained on massive datasets can now solve most existing text-based tasks, this low accuracy indicates that our MATH dataset is distinctly harder. Accuracy also increases only modestly with model size: assuming a log-linear scaling trend, models would need around $`10^{35}`$ parameters to achieve 40% accuracy on MATH, which is impractical. Instead, to make large strides on the MATH dataset with a practical amount of resources, we will need new algorithmic advancements from the broader research community.
+
+Оценка $`10^{35}`$ — экстраполяция результатов 2021 года. Авторы прямо указывали, что для существенного роста точности при доступных вычислительных ресурсах нужны новые алгоритмы.
+
 #### Книга Sebastian Raschka: CoT без обучения на MATH-500
 
 В книге Sebastian Raschka [Build a Reasoning Model (From Scratch)](https://www.manning.com/books/build-a-reasoning-model-from-scratch), **§4.3, с. 100–102**, автор улучшает ответы Qwen3-0.6B-Base без обновления весов: добавляет к промпту `"\n\nExplain step by step."`. Это chain-of-thought (CoT) prompting — просьба записать промежуточные шаги решения. Проверка на MATH-500 предложена в упражнении 4.1 на с. 103.
