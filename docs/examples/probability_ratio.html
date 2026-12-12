@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отношение вероятностей · Importance Sampling</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; background: #f2f6f8; color: #183347;
+      font: 17px/1.5 system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 750px; margin: clamp(0px, 5vw, 56px) auto; padding: clamp(20px, 5vw, 48px);
+      background: white; border-radius: 20px; box-shadow: 0 8px 32px #1833470c;
+    }
+    h1 { font-size: clamp(24px, 5vw, 34px); line-height: 1.15; margin: 6px 0 12px }
+    h2 { font-size: 19px; margin: 26px 0 14px }
+    p { margin: 0; color: #485f70 }
+    .chapter { font-size: 14px; font-weight: 700; letter-spacing: .06em; color: #126b59 }
+    .row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px }
+    label { font-weight: 600 }
+    output { font-weight: 700 }
+    #probability { font-size: 26px; color: #126b59 }
+    .control { margin: 28px 0 20px }
+    input { width: 100%; margin: 6px 0; height: 26px; accent-color: #147661; cursor: pointer }
+    .limits { font-size: 14px; color: #485f70; align-items: center }
+    button {
+      background: white; color: #216599; border: 1px solid #bbd0df; border-radius: 8px;
+      padding: 5px 10px; font: inherit; font-weight: 600; cursor: pointer;
+    }
+    button:hover { background: #edf5fb }
+    .formula { background: #e9f5f1; border-radius: 10px; color: #105c4d; padding: 14px 10px; text-align: center; font-size: clamp(17px, 4vw, 21px) }
+    .track { border-radius: 6px; background: #edf2f5; margin: 5px 0 15px }
+    .bar { height: 18px; border-radius: inherit; background: #286a9c; width: 40% }
+    #weighted { background: #147661 }
+    .note { font-size: 15px; border-top: 1px solid #d9e4ea; padding-top: 16px; margin-top: 24px }
+    @media (max-width: 520px) {
+      body { background: white; font-size: 16px }
+      main { margin: 0; box-shadow: none }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="chapter">5 &nbsp; / &nbsp; IMPORTANCE SAMPLING</p>
+    <h1>Отношение вероятностей</h1>
+    <p>Старая вероятность равна <b>0.10</b>. Оценка advantage равна <b>2</b>.</p>
+    <div class="control">
+      <div class="row">
+        <label for="current">Текущая вероятность</label>
+        <output id="probability" for="current">0.10</output>
+      </div>
+      <input id="current" type="range" min="0.01" max="0.25" step="0.01" value="0.10">
+      <div class="row limits">
+        <span>0.01</span>
+        <button id="reset" type="button">Вернуть 0.10</button>
+        <span>0.25</span>
+      </div>
+    </div>
+    <div class="formula">ρ = <span id="numerator">0.10</span> / 0.10 = <output id="ratio" for="current">1.00</output></div>
+    <h2>Коэффициент перед ∇ log π</h2>
+    <div class="row"><span>Обычный PG</span><b>2.00</b></div>
+    <div class="track"><div class="bar"></div></div>
+    <div class="row"><span>PG с Importance Sampling</span><output id="coefficient" for="current">2.00</output></div>
+    <div class="track"><div id="weighted" class="bar"></div></div>
+    <p id="calculation"></p>
+    <p class="note">Обе полосы показывают коэффициенты для одного действия при текущих параметрах модели. Сам вектор ∇ log π тоже зависит от параметров. Общий знак минус и деление на число переходов опущены.</p>
+  </main>
+  <script>
+    const current = document.getElementById("current");
+    const oldProbability = 0.10;
+    const advantage = 2;
+
+    function update() {
+      const probability = current.valueAsNumber;
+      const ratio = probability / oldProbability;
+      const coefficient = ratio * advantage;
+      document.getElementById("probability").value = probability.toFixed(2);
+      document.getElementById("numerator").textContent = probability.toFixed(2);
+      document.getElementById("ratio").value = ratio.toFixed(2);
+      document.getElementById("coefficient").value = coefficient.toFixed(2);
+      document.getElementById("weighted").style.width = (100 * probability / Number(current.max)) + "%";
+      document.getElementById("calculation").textContent =
+        "С поправкой получаем " + ratio.toFixed(2) + " × " + advantage + " = " + coefficient.toFixed(2) + ".";
+    }
+    current.addEventListener("input", update);
+    document.getElementById("reset").addEventListener("click", () => {
+      current.value = oldProbability;
+      update();
+    });
+    update();
+  </script>
+</body>
+</html>

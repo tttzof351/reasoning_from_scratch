@@ -14,6 +14,7 @@
 - [Policy gradient: два возможных исхода и сходимость оценок](docs/policy_gradient_sampling.md)
 - [Advantages: учимся на различиях между ответами](docs/advantages.md)
 - [Policy gradient с advantages](docs/policy_gradient_advantages.md)
+- [Importance Sampling](docs/importance_sampling.md)
 - [От policy gradient к GRPO](docs/grpo.md)
 - [GRPO: открытые вопросы и варианты алгоритма](docs/open_questions.md)
 
