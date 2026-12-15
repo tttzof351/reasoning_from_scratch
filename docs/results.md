@@ -6,20 +6,25 @@
 
 | Источник | Дата запуска | Веса | Промпт | Правильных | Accuracy | Время оценки, мин | Отчёт |
 | --- | --- | --- | --- | ---: | ---: | ---: | --- |
-| Наш запуск | 26.10.2026 | Qwen3-0.6B-Base | Базовый | 76/500 | 15,2% | 5,6 | [JSON](artifacts/reference_simple/eval_000000.json) |
-| <span style="color: #6b7280;"><em>Книга, табл. 4.1</em></span> | — | Qwen3-0.6B-Base | Базовый | 76/500 | 15,2% | 10,1 | — |
-| Наш запуск | 26.10.2026 | Qwen3-0.6B-Base | Базовый + CoT | 193/500 | **38,6%** | 44,6 | [JSON](artifacts/verify_math_500_2026-10-26_21-28-48_943079+0400.json) |
-| <span style="color: #6b7280;"><em>Книга, табл. 4.1</em></span> | — | Qwen3-0.6B-Base | Базовый + CoT | 203/500 | **40,6%** | 84,5 | — |
-| <span style="color: #6b7280;"><em>Книга, табл. 4.1, self-consistency</em></span> | — | Qwen3-0.6B-Base | Базовый + CoT; sampling и голосование по 10 ответам | 260/500 | **52,0%** | 862,6 | — |
-| Наш simple, шаг 50 (best) | 26–27.10.2026 | Qwen3-0.6B-Base + RL simple | Базовый | 243/500 | **48,6%** | 41,4 | [JSON](artifacts/reference_simple/eval_000050.json) |
-| Наш simple, шаг 100 (last) | 26–27.10.2026 | Qwen3-0.6B-Base + RL simple | Базовый | 227/500 | 45,4% | 36,8 | [JSON](artifacts/reference_simple/eval_000100.json) |
-| <span style="color: #6b7280;"><em>Книга, табл. 6.1, шаг 50</em></span> | — | Qwen3-0.6B-Base + RL, без clipping и KL | Базовый | 237/500 | **47,4%** | — | — |
-| Наш advance, шаг 100 (best = last) | 25–26.10.2026 | Qwen3-0.6B-Base + RL advance | С инструкцией `<think>…</think>` | 215/500 | **43,0%** | 42,2 | [JSON](artifacts/reference_advance/eval_000100.json) |
-| Наш GRPO, шаг 2000 (best) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio | С инструкцией `<think>…</think>` | 254/500 | **50,8%** | 41,9 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_002000.json) |
-| Наш GRPO, шаг 3000 (last checkpoint) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio | С инструкцией `<think>…</think>` | 254/500 | 50,8% | 44,7 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_003000.json) |
-| <span style="color: #6b7280;"><em>Книга, §7.4, шаг 100</em></span> | — | Qwen3-0.6B-Base + RL с clipping | Базовый | 228/500 | 45,6% | — | [CSV][book-clipping-log] |
-| <span style="color: #6b7280;"><em>Книга, §7.6, шаг 50 (best в логе)</em></span> | — | Qwen3-0.6B (после post-training) + RL с thinking-бонусом | Базовый + chat template | 281/500 | **56,2%** | — | [CSV][book-format-log] |
-| <span style="color: #6b7280;"><em>Книга, §7.6, шаг 500 (last)</em></span> | — | Qwen3-0.6B (после post-training) + RL с thinking-бонусом | Базовый + chat template | 175/500 | 35,0% | — | [CSV][book-format-log] |
+| Наш запуск | 26.10.2026 | Qwen3-0.6B-Base | [Базовый](../src/verify_math_500.py#L383-L390) | 76/500 | 15,2% | 5,6 | [JSON](artifacts/reference_simple/eval_000000.json) |
+| <span style="color: #6b7280;"><em>Книга, табл. 4.1</em></span> | — | Qwen3-0.6B-Base | [Базовый][book-prompt] | 76/500 | 15,2% | 10,1 | — |
+| Наш запуск | 26.10.2026 | Qwen3-0.6B-Base | [Базовый](../src/verify_math_500.py#L383-L390) + [CoT](../src/verify_math_500.py#L393-L395) | 193/500 | **38,6%** | 44,6 | [JSON](artifacts/verify_math_500_2026-10-26_21-28-48_943079+0400.json) |
+| <span style="color: #6b7280;"><em>Книга, табл. 4.1</em></span> | — | Qwen3-0.6B-Base | [Базовый][book-prompt] + [CoT][book-cot] | 203/500 | **40,6%** | 84,5 | — |
+| <span style="color: #6b7280;"><em>Книга, табл. 4.1, self-consistency</em></span> | — | Qwen3-0.6B-Base | [Базовый][book-prompt] + [CoT][book-vote-cot]; sampling и голосование по 10 ответам | 260/500 | **52,0%** | 862,6 | — |
+| Наш simple, шаг 50 (best) | 26–27.10.2026 | Qwen3-0.6B-Base + RL simple | [Базовый](../src/verify_math_500.py#L383-L390) | 243/500 | **48,6%** | 41,4 | [JSON](artifacts/reference_simple/eval_000050.json) |
+| Наш simple, шаг 100 (last) | 26–27.10.2026 | Qwen3-0.6B-Base + RL simple | [Базовый](../src/verify_math_500.py#L383-L390) | 227/500 | 45,4% | 36,8 | [JSON](artifacts/reference_simple/eval_000100.json) |
+| <span style="color: #6b7280;"><em>Книга, табл. 6.1, шаг 50</em></span> | — | Qwen3-0.6B-Base + RL, без clipping и KL | [Базовый][book-prompt] | 237/500 | **47,4%** | — | — |
+| Наш advance, шаг 100 (best = last) | 25–26.10.2026 | Qwen3-0.6B-Base + RL advance | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 215/500 | **43,0%** | 42,2 | [JSON](artifacts/reference_advance/eval_000100.json) |
+| Наш GRPO, шаг 2000 (best) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 254/500 | **50,8%** | 41,9 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_002000.json) |
+| Наш GRPO, шаг 3000 (last checkpoint) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 254/500 | 50,8% | 44,7 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_003000.json) |
+| <span style="color: #6b7280;"><em>Книга, §7.4, шаг 100</em></span> | — | Qwen3-0.6B-Base + RL с clipping | [Базовый][book-prompt] | 228/500 | 45,6% | — | [CSV][book-clipping-log] |
+| <span style="color: #6b7280;"><em>Книга, §7.6, шаг 50 (best в логе)</em></span> | — | Qwen3-0.6B (после post-training) + RL с thinking-бонусом | [Базовый][book-prompt] + [chat template][book-chat] | 281/500 | **56,2%** | — | [CSV][book-format-log] |
+| <span style="color: #6b7280;"><em>Книга, §7.6, шаг 500 (last)</em></span> | — | Qwen3-0.6B (после post-training) + RL с thinking-бонусом | [Базовый][book-prompt] + [chat template][book-chat] | 175/500 | 35,0% | — | [CSV][book-format-log] |
+
+[book-prompt]: https://github.com/rasbt/reasoning-from-scratch/blob/a788466dc85cfe8617b6c0b809ed4ab9084485de/reasoning_from_scratch/ch03.py#L413-L420
+[book-cot]: https://github.com/rasbt/reasoning-from-scratch/blob/a788466dc85cfe8617b6c0b809ed4ab9084485de/ch04/02_math500-inference-scaling-scripts/cot_prompting_math500.py#L45-L46 "Explain step by step."
+[book-vote-cot]: https://github.com/rasbt/reasoning-from-scratch/blob/a788466dc85cfe8617b6c0b809ed4ab9084485de/ch04/02_math500-inference-scaling-scripts/self_consistency_math500.py#L240-L245
+[book-chat]: https://github.com/rasbt/reasoning-from-scratch/blob/a788466dc85cfe8617b6c0b809ed4ab9084485de/reasoning_from_scratch/qwen3.py#L411-L419
 
 > [!IMPORTANT]
 > **Почему в §7.6 нет слова Base?** Автор берёт готовую модель **[Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B)**, уже прошедшую **pretraining и post-training** у команды Qwen. Она обучена следовать инструкциям, вести диалог и выдавать рассуждения в `<think>…</think>`; поддерживает thinking- и non-thinking-режимы. В книге её называют reasoning-вариантом. На эти готовые веса автор накладывает дополнительное RL-обучение с форматным бонусом.
