@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-labelledby="title desc" lang="ru">
+  <title id="title">Как развивались reasoning-модели с 2021 по 2026 год</title>
+  <desc id="desc">Шесть параллельных направлений. Каждая точка отмечает публикацию в год её выхода.
+    Сначала модели учились записывать шаги и выбирать решения. Затем проверка ответов стала
+    источником награды для обучения. ReFT сочетает SFT и PPO, DeepSeekMath вводит GRPO,
+    а ProRL исследует эффект длительного обучения. В агентных задачах модель действует в среде.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; fill: #192f43; }
+    .heading { font-size: 41px; font-weight: 700; }
+    .year { text-anchor: middle; font-size: 26px; font-weight: 700; }
+    .lane { font-size: 24px; font-weight: 700; }
+    .paper { text-anchor: middle; font-size: 22px; font-weight: 700; }
+    .idea { text-anchor: middle; font-size: 20px; fill: #42596b; }
+    .rail { stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+    .node { stroke: currentColor; stroke-width: 5; fill: white; }
+    a:hover .paper, a:focus .paper { text-decoration: underline; }
+  </style>
+  <rect width="1600" height="900" fill="#ffffff"/>
+  <text class="heading" x="38" y="63">Как развивались reasoning-модели</text>
+  <text x="1560" y="60" text-anchor="end" style="font-size:26px;fill:#496173">2021 — 2026</text>
+  <rect x="18" y="94" width="1564" height="57" rx="9" fill="#eaf1f6"/>
+  <text x="42" y="131" style="font-size:22px;font-weight:700;fill:#42596b">Направление</text>
+  <text class="year" x="395" y="132">2021</text>
+  <text class="year" x="592" y="132">2022</text>
+  <text class="year" x="795" y="132">2023</text>
+  <text class="year" x="995" y="132">2024</text>
+  <text class="year" x="1250" y="132">2025</text>
+  <text class="year" x="1497" y="132">2026</text>
+  <rect x="18" y="268" width="1564" height="117" rx="8" fill="#f5f8fb"/>
+  <rect x="18" y="502" width="1564" height="117" rx="8" fill="#f5f8fb"/>
+  <rect x="18" y="736" width="1564" height="117" rx="8" fill="#f5f8fb"/>
+  <path stroke="#d6e0e8" stroke-width="1.5" stroke-dasharray="5 6" fill="none" d="M300 152 V853 M490 152 V853 M695 152 V853 M895 152 V853 M1095 152 V853 M1405 152 V853"/>
+
+  <g id="cot" transform="translate(0 210)" color="#156d9f">
+    <circle cx="53" r="25" fill="#156d9f" fill-opacity=".11"/>
+    <path transform="translate(53 0)" d="M-13 -11 H-4 V-3 H4 V5 H13 M8 0 L13 5 L8 10 M-13 -4 V11 H1" fill="none" stroke="#156d9f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lane" x="91" y="-5">Пошаговое<tspan x="91" y="23">рассуждение</tspan></text>
+    <path class="rail" d="M318 0 H1562" opacity=".16"/>
+    <path class="rail" d="M395 0 H1250" opacity=".83"/>
+    <a href="https://arxiv.org/abs/2112.00114" target="_blank" rel="noopener noreferrer" transform="translate(395 0)">
+      <title>Show Your Work: Scratchpads for Intermediate Computation with Language Models</title>
+      <text class="paper" y="-21">Scratchpads</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Черновик</text>
+    </a>
+    <a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer" transform="translate(592 0)">
+      <title>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</title>
+      <text class="paper" y="-21">CoT</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Шаги в промпте</text>
+    </a>
+    <a href="https://arxiv.org/abs/2505.09388" target="_blank" rel="noopener noreferrer" transform="translate(1250 0)">
+      <title>Qwen3 Technical Report</title>
+      <text class="paper" y="-21">Qwen3</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Режим рассуждения</text>
+    </a>
+  </g>
+
+  <g id="inference" transform="translate(0 327)" color="#007c77">
+    <circle cx="53" r="25" fill="#007c77" fill-opacity=".11"/>
+    <path transform="translate(53 0)" d="M-12 0 H-6 Q-2 0 -2 -5 V-7 Q-2 -11 3 -11 H12 M-6 0 Q-2 0 -2 5 V7 Q-2 11 3 11 H12 M-6 0 H12 M9 -14 L12 -11 L9 -8 M9 -3 L12 0 L9 3 M9 8 L12 11 L9 14" fill="none" stroke="#007c77" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lane" x="91" y="-5">Вычисления<tspan x="91" y="23">при выводе</tspan></text>
+    <path class="rail" d="M318 0 H1562" opacity=".16"/>
+    <path class="rail" d="M592 0 H1250" opacity=".83"/>
+    <a href="https://arxiv.org/abs/2203.11171" target="_blank" rel="noopener noreferrer" transform="translate(592 0)">
+      <title>Self-Consistency Improves Chain of Thought Reasoning in Language Models</title>
+      <text class="paper" y="-21">Self-Consistency</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Голосование</text>
+    </a>
+    <a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener noreferrer" transform="translate(795 0)">
+      <title>Tree of Thoughts: Deliberate Problem Solving with Large Language Models</title>
+      <text class="paper" y="-21">Tree of Thoughts</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Поиск по дереву</text>
+    </a>
+    <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener noreferrer" transform="translate(995 0)">
+      <title>Learning to Reason with LLMs: OpenAI o1</title>
+      <text class="paper" y="-21">OpenAI o1</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Время на ответ</text>
+    </a>
+    <a href="https://arxiv.org/abs/2501.19393" target="_blank" rel="noopener noreferrer" transform="translate(1250 0)">
+      <title>s1: Simple test-time scaling</title>
+      <text class="paper" y="-21">s1</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Бюджет токенов</text>
+    </a>
+  </g>
+
+  <g id="verification" transform="translate(0 444)" color="#aa5b09">
+    <circle cx="53" r="25" fill="#aa5b09" fill-opacity=".11"/>
+    <path transform="translate(53 0)" d="M-12 0 A12 12 0 1 0 12 0 A12 12 0 1 0 -12 0 M-6 0 L-2 4 L6 -5" fill="none" stroke="#aa5b09" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lane" x="91" y="-5">Проверка<tspan x="91" y="23">решений</tspan></text>
+    <path class="rail" d="M318 0 H1562" opacity=".16"/>
+    <path class="rail" d="M395 0 H1497" opacity=".83"/>
+    <a href="https://arxiv.org/abs/2110.14168" target="_blank" rel="noopener noreferrer" transform="translate(395 0)">
+      <title>Training Verifiers to Solve Math Word Problems</title>
+      <text class="paper" y="-21">Verifiers</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Выбор решения</text>
+    </a>
+    <a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer" transform="translate(795 0)">
+      <title>Let&#x27;s Verify Step by Step</title>
+      <text class="paper" y="-21">Let’s Verify</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Проверка шагов</text>
+    </a>
+    <a href="https://arxiv.org/abs/2507.17746" target="_blank" rel="noopener noreferrer" transform="translate(1250 0)">
+      <title>Rubrics as Rewards: Reinforcement Learning Beyond Verifiable Domains</title>
+      <text class="paper" y="-21">Rubrics as Rewards</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Набор критериев</text>
+    </a>
+    <a href="https://arxiv.org/abs/2605.17291" target="_blank" rel="noopener noreferrer" transform="translate(1497 0)">
+      <title>Step-wise Rubric Rewards for LLM Reasoning</title>
+      <text class="paper" y="-21">SRaR</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Оценка шагов</text>
+    </a>
+  </g>
+
+  <g id="sft" transform="translate(0 561)" color="#7850ae">
+    <circle cx="53" r="25" fill="#7850ae" fill-opacity=".11"/>
+    <path transform="translate(53 0)" d="M0 11 Q-5 7 -13 8 V-11 Q-5 -12 0 -8 Q5 -12 13 -11 V8 Q5 7 0 11 V-8" fill="none" stroke="#7850ae" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lane" x="91" y="-5">Обучение<tspan x="91" y="23">на примерах</tspan></text>
+    <path class="rail" d="M318 0 H1562" opacity=".16"/>
+    <path class="rail" d="M592 0 H1250" opacity=".83"/>
+    <a href="https://arxiv.org/abs/2203.14465" target="_blank" rel="noopener noreferrer" transform="translate(592 0)">
+      <title>STaR (Self-Taught Reasoner): Bootstrapping Reasoning With Reasoning</title>
+      <text class="paper" y="-21">STaR</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Отбор решений</text>
+    </a>
+    <a href="https://arxiv.org/abs/2401.08967" target="_blank" rel="noopener noreferrer" transform="translate(995 0)">
+      <title>ReFT: Reasoning with Reinforced Fine-Tuning</title>
+      <text class="paper" y="-21">ReFT</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">SFT перед PPO</text>
+    </a>
+    <a href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener noreferrer" transform="translate(1250 0)">
+      <title>DeepSeek-R1: расширенная редакция статьи (arXiv v2)</title>
+      <text class="paper" y="-21">DeepSeek-R1</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">SFT перед RL</text>
+    </a>
+  </g>
+
+  <g id="rl" transform="translate(0 678)" color="#b13c52">
+    <circle cx="53" r="25" fill="#b13c52" fill-opacity=".11"/>
+    <path transform="translate(53 0)" d="M-11 0 A11 11 0 0 1 9 -6 L10 -12 M9 -6 L3 -6 M11 0 A11 11 0 0 1 -9 6 L-10 12 M-9 6 H-3 M-4 0 H4 M0 -4 V4" fill="none" stroke="#b13c52" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lane" x="91" y="-5">Обучение с<tspan x="91" y="23">подкреплением</tspan></text>
+    <path class="rail" d="M318 0 H1562" opacity=".16"/>
+    <path class="rail" d="M592 0 H1325" opacity=".83"/>
+    <a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer" transform="translate(592 0)">
+      <title>Training Language Models to Follow Instructions with Human Feedback (InstructGPT)</title>
+      <text class="paper" y="-21">InstructGPT</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Оценки людей</text>
+    </a>
+    <a href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener noreferrer" transform="translate(995 0)">
+      <title>DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</title>
+      <text class="paper" y="-21">DeepSeekMath</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">GRPO</text>
+    </a>
+    <a href="https://arxiv.org/abs/2503.14476" target="_blank" rel="noopener noreferrer" transform="translate(1168 0)">
+      <title>DAPO: An Open-Source LLM Reinforcement Learning System at Scale</title>
+      <text class="paper" y="-21">DAPO</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Отбор групп</text>
+    </a>
+    <a href="https://arxiv.org/abs/2505.24864" target="_blank" rel="noopener noreferrer" transform="translate(1325 0)">
+      <title>ProRL: Prolonged Reinforcement Learning Expands Reasoning Boundaries in Large Language Models</title>
+      <text class="paper" y="-21">ProRL</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Длительное RL</text>
+    </a>
+  </g>
+
+  <g id="agents" transform="translate(0 795)" color="#4156a5">
+    <circle cx="53" r="25" fill="#4156a5" fill-opacity=".11"/>
+    <path transform="translate(53 0)" d="M-12 -12 L-6 11 L-1 4 L6 12 L11 7 L4 0 L12 -5 Z" fill="none" stroke="#4156a5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="lane" x="91" y="-5">Действия<tspan x="91" y="23">в среде</tspan></text>
+    <path class="rail" d="M318 0 H1562" opacity=".16"/>
+    <path class="rail" d="M592 0 H1497" opacity=".83"/>
+    <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener noreferrer" transform="translate(592 0)">
+      <title>ReAct: Synergizing Reasoning and Acting in Language Models</title>
+      <text class="paper" y="-21">ReAct</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Отклик среды</text>
+    </a>
+    <a href="https://openai.com/index/introducing-o3-and-o4-mini/" target="_blank" rel="noopener noreferrer" transform="translate(1250 0)">
+      <title>Introducing OpenAI o3 and o4-mini</title>
+      <text class="paper" y="-21">o3 и o4-mini</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Выбор инструментов</text>
+    </a>
+    <a href="https://arxiv.org/abs/2610.11959" target="_blank" rel="noopener noreferrer" transform="translate(1497 0)">
+      <title>MiMo-V2.6: Scaling Reinforcement Learning Towards Self-Improvement</title>
+      <text class="paper" y="-21">MiMo-V2.6</text>
+      <circle class="node" r="9"/>
+      <text class="idea" y="36">Серии действий</text>
+    </a>
+  </g>
+</svg>
