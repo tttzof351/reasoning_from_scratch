@@ -10,6 +10,14 @@
 
 Для задач, где правильность ответа можно проверить автоматически, часто применяют **RLVR** (*Reinforcement Learning with Verifiable Rewards*) — обучение с подкреплением на основе проверяемых наград. В нашем проекте программа сравнивает ответ модели с эталонным, а алгоритм **GRPO** использует полученные награды для обновления весов модели.
 
+## Что известно об обучении закрытых моделей?
+
+Интерес к reasoning-моделям во многом связан с их успехами в математике и программировании. [OpenAI](https://openai.com/index/learning-to-reason-with-llms/), [Anthropic](https://www.anthropic.com/system-cards) и [Google DeepMind](https://deepmind.google/models/model-cards/) публикуют пресс-релизы, карточки моделей и результаты тестов. Этих материалов недостаточно, чтобы независимо проверить, как именно обучали закрытые модели.
+
+![Открытость материалов об обучении моделей. Книги и блоги, открытые проекты Ai2 и Open Athena, открытые веса DeepSeek, Z.AI и Mistral и закрытые разработки OpenAI, Anthropic и Google](docs/images/reasoning_openness.svg)
+
+В открытых проектах [Olmo 3 от Ai2](https://allenai.org/blog/olmo3) и [Marin от Open Athena и Стэнфордского университета](https://openathena.ai/blog/post-training-in-the-open/) можно изучить код и данные обучения.
+
 ## Вводные материалы
 
 - [Материалы и базовая модель](docs/about_materials.md)

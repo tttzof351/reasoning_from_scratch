@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1210" height="244" viewBox="0 0 1210 244"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Насколько открыто команды рассказывают об обучении моделей</title>
+  <desc id="desc">Слева направо показано, какие материалы об обучении публикуют авторы и команды.
+    В книгах и блогах описаны устоявшиеся методы. Ai2 и Open Athena публикуют данные, код обучения, веса и отчёты.
+    DeepSeek, Z.AI и Mistral публикуют веса моделей, технические отчёты и часть библиотек.
+    OpenAI, Anthropic и Google публикуют пресс-релизы и результаты тестов своих закрытых моделей.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", Arial, sans-serif; text-anchor: middle; }
+    .category { font-size: 19px; font-weight: bold; fill: #17647c; }
+    .name { font-size: 26px; font-weight: bold; fill: #172f41; }
+    .detail { font-size: 20px; fill: #3b5466; }
+    .point { stroke-width: 3; }
+    #books-and-blogs .point { fill: #4ade80; stroke: #147342; }
+    #open-training .point { fill: #a3d952; stroke: #537b1c; }
+    #open-weights .point { fill: #ffae42; stroke: #ad5206; }
+    #closed .point { fill: #f87171; stroke: #aa252d; }
+  </style>
+  <rect width="1210" height="244" rx="16" fill="#f7fbfd"/>
+  <path d="M32 87 H1176 M1161 76 L1176 87 L1161 98"
+        fill="none" stroke="#18536c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g id="books-and-blogs" transform="translate(140 0)">
+    <text class="category" y="46">Учебные материалы</text>
+    <circle class="point" cy="87" r="14"/>
+    <text class="name" y="146" style="font-size: 23px">Книги/Блоги</text>
+    <text class="detail" y="181">Описание</text>
+    <text class="detail" y="208">устоявшихся методов</text>
+  </g>
+
+  <g id="open-training" transform="translate(383 0)">
+    <text class="category" y="46">Открытая модель</text>
+    <circle class="point" cy="87" r="14"/>
+    <text class="name" y="146" style="font-size: 23px">Ai2/OpenAthena</text>
+    <text class="detail" y="181">Данные, код обучения,</text>
+    <text class="detail" y="208">веса, отчёты</text>
+  </g>
+
+  <g id="open-weights" transform="translate(670 0)">
+    <text class="category" y="46">Открытые веса</text>
+    <circle class="point" cy="87" r="14"/>
+    <text class="name" y="146" style="font-size: 23px">DeepSeek/Z.AI/../Mistral</text>
+    <text class="detail" y="181">Веса модели, тех. репорты,</text>
+    <text class="detail" y="208">частично библиотеки</text>
+  </g>
+
+  <g id="closed" transform="translate(1020 0)">
+    <text class="category" y="46">Закрыто</text>
+    <circle class="point" cy="87" r="14"/>
+    <text class="name" y="146" style="font-size: 23px">OpenAI/Anthropic/Google</text>
+    <text class="detail" y="181">Пресс-релизы</text>
+    <text class="detail" y="208">и результаты тестов</text>
+  </g>
+</svg>
