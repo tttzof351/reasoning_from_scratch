@@ -14,9 +14,9 @@
 | Наш simple, шаг 50 (best) | 26–27.10.2026 | Qwen3-0.6B-Base + RL simple | [Базовый](../src/verify_math_500.py#L383-L390) | 243/500 | **48,6%** | 41,4 | [JSON](artifacts/reference_simple/eval_000050.json) · [График](images/reference_simple_training.png) |
 | Наш simple, шаг 100 (last) | 26–27.10.2026 | Qwen3-0.6B-Base + RL simple | [Базовый](../src/verify_math_500.py#L383-L390) | 227/500 | 45,4% | 36,8 | [JSON](artifacts/reference_simple/eval_000100.json) · [График](images/reference_simple_training.png) |
 | <span style="color: #6b7280;"><em>Книга, табл. 6.1, шаг 50</em></span> | — | Qwen3-0.6B-Base + RL, без clipping и KL | [Базовый][book-prompt] | 237/500 | **47,4%** | — | — |
-| Наш advance, шаг 100 (best = last) | 25–26.10.2026 | Qwen3-0.6B-Base + RL advance | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 215/500 | **43,0%** | 42,2 | [JSON](artifacts/reference_advance/eval_000100.json) · [График](images/reference_advance_training.png) |
-| Наш exp, шаг 2000 (best) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 254/500 | **50,8%** | 41,9 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_002000.json) · [График](images/grpo_scaled_2026-10-29_training.png) |
-| Наш exp, шаг 3000 (last checkpoint) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 254/500 | 50,8% | 44,7 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_003000.json) · [График](images/grpo_scaled_2026-10-29_training.png) |
+| Наш advance, шаг 100 (best = last) | 25–26.10.2026 | Qwen3-0.6B-Base + RL advance<br>[+1 за формат `<think>` при верном ответе](../src/train_rl_advance.py#L221-L224) | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 215/500 | **43,0%** | 42,2 | [JSON](artifacts/reference_advance/eval_000100.json) · [График](images/reference_advance_training.png) |
+| Наш exp, шаг 2000 (best) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio<br>[+1 за формат `<think>` при верном ответе](../src/train_rl_exp.py#L548-L553)<br>[Штраф за повторы до 0,2](../src/train_rl_exp.py#L132-L139) | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 254/500 | **50,8%** | 41,9 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_002000.json) · [График](images/grpo_scaled_2026-10-29_training.png) |
+| Наш exp, шаг 3000 (last checkpoint) | 29–30.10.2026 | Qwen3-0.6B-Base + RL, token-level ratio<br>[+1 за формат `<think>` при верном ответе](../src/train_rl_exp.py#L548-L553)<br>[Штраф за повторы до 0,2](../src/train_rl_exp.py#L132-L139) | [С инструкцией `<think>…</think>`](../src/rl_common.py#L251-L258) | 254/500 | 50,8% | 44,7 | [JSON](artifacts/grpo_scaled_2026-10-29/eval_003000.json) · [График](images/grpo_scaled_2026-10-29_training.png) |
 | <span style="color: #6b7280;"><em>Книга, §7.4, шаг 100</em></span> | — | Qwen3-0.6B-Base + RL с clipping | [Базовый][book-prompt] | 228/500 | 45,6% | — | [CSV][book-clipping-log] |
 | <span style="color: #6b7280;"><em>Книга, §7.6, шаг 50 (best в логе)</em></span> | — | Qwen3-0.6B (после post-training) + RL с thinking-бонусом | [Базовый][book-prompt] + [chat template][book-chat] | 281/500 | **56,2%** | — | [CSV][book-format-log] |
 | <span style="color: #6b7280;"><em>Книга, §7.6, шаг 500 (last)</em></span> | — | Qwen3-0.6B (после post-training) + RL с thinking-бонусом | [Базовый][book-prompt] + [chat template][book-chat] | 175/500 | 35,0% | — | [CSV][book-format-log] |
@@ -40,6 +40,22 @@ Baseline, CoT и self-consistency используют исходные веса
 Для наших RL-запусков указаны даты всего эксперимента и время **одной оценки выбранного checkpoint**, а не обучения. `Best` выбран по accuracy на MATH-500, `last` — последнее состояние модели. Условия RL-экспериментов различаются: в частности, §7.6 книги начинается с reasoning-модели Qwen3-0.6B, а наши запуски — с Base; лимит eval в CSV главы 7 не сохранён. Подробное сравнение приведено ниже.
 
 Наш CoT-запуск выполнялся на RTX 5090 параллельно с обучением другого эксперимента, книжные оценки — на DGX Spark. Время в таблице зависит от оборудования и нагрузки и не даёт чистого сравнения скорости методов.
+
+**Как считали награду за каждый ответ при обучении**
+
+```math
+\begin{aligned}
+\mathtt{simple}  &\quad R_i = C_i \\
+\mathtt{advance} &\quad R_i = C_i + C_i F_i \\
+\mathtt{exp}     &\quad R_i = C_i + C_i F_i - 0.2 S_i
+\end{aligned}
+```
+
+- $`C_i`$ — 1, если итог в `\boxed{...}` правильный, иначе 0.
+- $`F_i`$ — 1, если в ответе ровно один непустой блок `<think>...</think>`, иначе 0. Благодаря множителю $`C_i`$ бонус за формат получают только правильные ответы.
+- $`S_i \in [0,1]`$ — [оценка повторяемости текста](../src/train_rl_exp.py#L132-L139). Штраф до 0,2 балла применяется и к ошибочным ответам.
+
+Например, в `exp` за правильный ответ с нужным форматом при $`S_i = 0.5`$ модель получает $`1 + 1 - 0.2 \cdot 0.5 = 1.9`$ балла. **Accuracy на MATH-500** учитывает только правильность итогового ответа.
 
 ## Что дал CoT
 
